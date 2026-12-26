@@ -1,19 +1,29 @@
+<div align="center">
+
+<img src="assets/icon.svg" width="88" alt="Icône de Sunny UI : un soleil dans une fenêtre" />
+
 # Sunny UI
 
-**Package:** [`@happykiller/sunny-ui`](https://www.npmjs.com/package/@happykiller/sunny-ui)
+**Les écrans que toute application React finit par refaire : connexion, profil, en-tête, pages protégées.<br/>En TypeScript, sur Material UI.**
 
-Sunny UI is an open-source library of React components written in TypeScript and styled with Material UI. It provides reusable building blocks and ready‑made pages to speed up front‑end development.
+[![npm](https://img.shields.io/npm/v/@happykiller/sunny-ui?label=npm&color=F6B12A&style=flat-square)](https://www.npmjs.com/package/@happykiller/sunny-ui)
 
-## Documentation
+**Français** · [English](README.en.md)
 
-Full documentation is available in the [docs](./docs) directory.
+</div>
 
-## Features
+Sunny UI fournit des composants, mais aussi des pages entières et les appels qui vont avec : ouvrir une session, enregistrer une passkey, changer un mot de passe. Les textes sont livrés en français et en anglais.
 
-- Reusable and fully typed React components
-- Seamless Material UI integration
-- Flash message and passkey helpers
-- Layout components with session protection
+Les composants suivent votre thème Material UI : vos couleurs et votre typographie s'appliquent sans réglage particulier.
+
+- **Pages prêtes à l'emploi** : connexion, profil, conditions d'utilisation, page introuvable.
+- **Accès protégé** : la session est vérifiée avant l'affichage, avec renvoi vers la connexion si elle a expiré.
+- **Passkeys** : enregistrement, connexion et suppression, sans mot de passe.
+- **Mise en page** : en-tête, pied de page, gabarits public et protégé.
+- **Messages éphémères** : une file de notifications commune à toute l'application.
+- **Champ de saisie validé**, entièrement typé comme le reste.
+
+Côté serveur, son pendant est [Sunny APIs](https://github.com/Happykiller/sunny-apis).
 
 ## Installation
 
@@ -21,9 +31,16 @@ Full documentation is available in the [docs](./docs) directory.
 npm install @happykiller/sunny-ui
 ```
 
-You must also install the library's peer dependencies (`react`, `@mui/material`, `zustand`, etc.). See the [User Guide](docs/user-guide.md) for the complete list.
+Votre projet fournit aussi ces dépendances (`peerDependencies`) :
 
-## Quick Example
+```bash
+npm install react react-dom react-router-dom react-i18next @mui/material @emotion/react @emotion/styled \
+  zustand framer-motion @passwordless-id/webauthn
+```
+
+React 19 est requis ; Material UI est accepté en 7, 8 ou 9.
+
+## Exemple
 
 ```tsx
 import { LayoutProtected, Footer, FlashMessage } from '@happykiller/sunny-ui';
@@ -38,7 +55,7 @@ function App() {
         loggerService={loggerService}
         contextStore={contextStore}
       >
-        {/* application pages */}
+        {/* les pages de l'application */}
       </LayoutProtected>
 
       <FlashMessage />
@@ -47,10 +64,24 @@ function App() {
 }
 ```
 
-## Components
+## Ce que contient la bibliothèque
 
-Sunny UI includes components such as `Header`, `Footer`, `Guard`, `LayoutProtected`, `LayoutPublic`, `Input` and `FlashMessage`. Detailed usage and props are documented under [docs/components](docs/components).
+| Famille | Éléments |
+|---|---|
+| Composants | [`Header`](docs/components/Header.md), [`Footer`](docs/components/Footer.md), [`Guard`](docs/components/Guard.md), [`Input`](docs/components/Input.md), [`FlashMessage`](docs/components/FlashMessage.md) |
+| Gabarits | [`LayoutPublic`](docs/components/LayoutPublic.md), [`LayoutProtected`](docs/components/LayoutProtected.md) |
+| Pages | `Login`, `Profile`, `CGU`, `NotFound` |
+| État | `useFlashStore` |
+| Cas d'usage | connexion, session, passkeys, mot de passe, informations système |
+| Services | accès GraphQL (réel et factice), journalisation |
+| Traductions | `translation.fr`, `translation.en` |
 
-## License
+## Documentation
 
-Sunny UI is released under the ISC License.
+- [Guide d'utilisation](docs/user-guide.md)
+- [Référence des composants](docs/components)
+- [Guide de contribution](docs/contributor-guide.md)
+
+## Licence
+
+ISC.

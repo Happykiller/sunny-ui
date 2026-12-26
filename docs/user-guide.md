@@ -19,6 +19,8 @@ Peer dependencies you must install manually:
 
 - react
 - react-dom
+- react-router-dom
+- react-i18next
 - @mui/material
 - zustand
 - @emotion/react
@@ -67,4 +69,4 @@ See detailed documentation in [docs/components](./components):
 
 ## Pages and Hooks
 
-Sunny UI also provides ready-made pages (`Login`, `Profile`, `NotFound`, `CGU`) and hooks (`useFlashStore`, `usePasskeyStore`). Browse the source under `src` for implementation details.
+Sunny UI also provides ready-made pages (`Login`, `Profile`, `NotFound`, `CGU`) and the `useFlashStore` hook. Browse the source under `src` for implementation details.
